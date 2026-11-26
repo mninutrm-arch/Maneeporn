@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>หน้าแรก | เที่ยวบ้านเรา</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<p class="site-name">เที่ยวบ้านเรา</p>
+<p>เที่ยวบ้านเราในหนึ่งวัน จังหวัดประจวบคีรีขันธ์</p>
+</header>
+<nav aria-label="เมนูหลัก">
+<ul>
+<li><a href="index.html" data-page="index">หน้าแรก</a></li>
+<li><a href="places.html" data-page="places">ที่เที่ยว</a></li>
+<li><a href="food.html" data-page="food">อาหาร</a></li>
+<li><a href="plan.html" data-page="plan">วางแผนเที่ยว</a></li>
+<li><a href="travel.html" data-page="travel">ข้อมูลการเดินทาง</a></li>
+<li><a href="login.html" data-page="travel">เข้าสู่ระบบ</a></li>
+</ul>
+</nav>
+<main>
+
+<section class="hero">
+<h1>เที่ยวบ้านเราในหนึ่งวัน</h1>
+<p>ชวนเดินตลาด ชิมอาหารพื้นถิ่น และพักชมวิวในชุมชน</p>
+</section>
+<section class="slideshow" aria-label="ภาพแนะนำจังหวัดประจวบคีรีขันธ์">
+<div class="slide active"><img src="images/pic1.png" alt="ภาพปกเที่ยวบ้านเรา"><div class="caption">เที่ยวบ้านเราในหนึ่งวัน จังหวัดประจวบคีรีขันธ์</div></div>
+<div class="slide"><img src="images/Kaow.jpg" alt="ภาพสถานที่ท่องเที่ยว"><div class="caption">ชมวิวเมืองและทะเลจากมุมสูง</div></div>
+<div class="slide"><img src="images/KLM.jpg" alt="ภาพธรรมชาติ"><div class="caption">สัมผัสธรรมชาติและท้องทะเล</div></div>
+<div class="slide"><img src="images/lukmuang.jpg" alt="ศาลหลักเมือง"><div class="caption">สักการะศาลหลักเมืองประจวบคีรีขันธ์</div></div>
+<div class="slide"><img src="images/maptravel.jpg" alt="แผนที่ท่องเที่ยว"><div class="caption">ค้นหาเส้นทางท่องเที่ยวที่น่าสนใจ</div></div>
+<button class="arrow prev" onclick="changeSlide(-1)" aria-label="ภาพก่อนหน้า">❮</button>
+<button class="arrow next" onclick="changeSlide(1)" aria-label="ภาพถัดไป">❯</button>
+</section>
+<div class="dots">
+<span class="dot active" onclick="showSlide(0)"></span><span class="dot" onclick="showSlide(1)"></span><span class="dot" onclick="showSlide(2)"></span><span class="dot" onclick="showSlide(3)"></span><span class="dot" onclick="showSlide(4)"></span>
+</div>
+<section class="card">
+<h2>เริ่มจากจุดที่คุณสนใจ</h2>
+<p>เลือกสถานที่ที่อยากไป แล้วจัดเส้นทางให้เหมาะกับเวลาของคุณ</p>
+<a class="button" href="places.html">ดูแหล่งท่องเที่ยว</a>
+<a class="button" href="food.html">แนะนำอาหาร</a>
+<a class="button" href="plan.html">วางแผนเที่ยว</a>
+</section>
+
+</main>
+<footer>
+<p>เที่ยวบ้านเรา | ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+<p>จัดทำโดย น.ส.มณีพร มณีนุตร</p>
+</footer>
+<script>
+const current = "index";
+document.querySelectorAll("nav a").forEach(link => {
+  if (link.dataset.page === current) link.classList.add("active");
+});
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+let slideTimer;
+function showSlide(index) {
+  if (!slides.length) return;
+  slides[currentSlide].classList.remove("active");
+  dots[currentSlide].classList.remove("active");
+  currentSlide = (index + slides.length) % slides.length;
+  slides[currentSlide].classList.add("active");
+  dots[currentSlide].classList.add("active");
+  restartTimer();
+}
+function changeSlide(step) { showSlide(currentSlide + step); }
+function restartTimer() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => showSlideFromTimer(), 4000);
+}
+function showSlideFromTimer() {
+  slides[currentSlide].classList.remove("active");
+  dots[currentSlide].classList.remove("active");
+  currentSlide = (currentSlide + 1) % slides.length;
+  slides[currentSlide].classList.add("active");
+  dots[currentSlide].classList.add("active");
+}
+restartTimer();
+
+</script>
+</body>
+</html>
